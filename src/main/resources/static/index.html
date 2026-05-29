@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banking 2.0 Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Banking 2.0</h2>
+
+        <button onclick="setView('create')">Create Account</button>
+        <button onclick="setView('balance')">Check Balance</button>
+        <button onclick="setView('deposit')">Deposit</button>
+        <button onclick="setView('withdraw')">Withdraw</button>
+        <button onclick="setView('transfer')">Transfer</button>
+
+        <div class="output" id="output"></div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- CREATE -->
+        <div id="create" class="card active">
+            <h1>Create Account</h1>
+            <input id="name" placeholder="Full Name">
+            <button onclick="createAccount()">Create</button>
+        </div>
+
+        <!-- BALANCE -->
+        <div id="balance" class="card">
+            <h1>Check Balance</h1>
+            <input id="balId" placeholder="Account ID">
+            <button onclick="getBalance()">View Balance</button>
+            <h2 id="balanceResult"></h2>
+        </div>
+
+        <!-- DEPOSIT -->
+        <div id="deposit" class="card">
+            <h1>Deposit</h1>
+            <input id="depId" placeholder="Account ID">
+            <input id="depAmount" placeholder="Amount">
+            <button onclick="deposit()">Deposit</button>
+        </div>
+
+        <!-- WITHDRAW -->
+        <div id="withdraw" class="card">
+            <h1>Withdraw</h1>
+            <input id="wId" placeholder="Account ID">
+            <input id="wAmount" placeholder="Amount">
+            <button onclick="withdraw()">Withdraw</button>
+        </div>
+
+        <!-- TRANSFER -->
+        <div id="transfer" class="card">
+            <h1>Transfer</h1>
+            <input id="from" placeholder="From Account">
+            <input id="to" placeholder="To Account">
+            <input id="amount" placeholder="Amount">
+            <button onclick="transfer()">Send</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
